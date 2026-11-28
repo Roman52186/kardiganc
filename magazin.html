@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кардиган'с - Мужская одежда</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --bg-color: #0a0a0a; --text-color: #f5f5f5; --accent-color: #5e3a2e; --accent-hover: #7d4d3d; --font-main: 'Montserrat', sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-color); color: var(--text-color); font-family: var(--font-main); line-height: 1.6; overflow-x: hidden; }
+
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .animate-fade { animation: fadeInUp 1s ease-out forwards; opacity: 0; }
+        .delay-1 { animation-delay: 0.2s; } .delay-2 { animation-delay: 0.4s; } .delay-3 { animation-delay: 0.6s; }
+
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 40px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); position: fixed; top: 0; left: 0; width: 100%; background: rgba(10, 10, 10, 0.95); backdrop-filter: blur(10px); z-index: 1000; }
+        .logo { font-size: 24px; font-weight: 600; letter-spacing: 3px; color: #fff; text-transform: uppercase; }
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav a { color: #ccc; text-decoration: none; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; position: relative; transition: color 0.3s; padding-bottom: 5px; }
+        nav a::after { content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0; background-color: var(--accent-color); transition: width 0.4s ease-in-out; }
+        nav a:hover { color: #fff; } nav a:hover::after { width: 100%; }
+        
+        .header-actions { display: flex; gap: 20px; font-size: 20px; cursor: pointer; align-items: center; }
+        .map-link { color: #ccc; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; border: 1px solid #444; padding: 6px 12px; border-radius: 4px; transition: 0.3s; white-space: nowrap; }
+        .map-link:hover { color: #fff; border-color: var(--accent-color); background: rgba(94, 58, 46, 0.3); }
+        
+        .search-icon { font-size: 20px; color: #ccc; transition: color 0.3s; cursor: pointer; }
+        .search-icon:hover { color: #fff; }
+
+        .hero { height: 100vh; width: 100%; position: relative; display: flex; align-items: center; overflow: hidden; }
+        .hero-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center 5%; background-repeat: no-repeat; opacity: 0; transition: opacity 1s ease-in-out; display: flex; align-items: center; padding: 0 10%; }
+        .hero-slide.active { opacity: 1; z-index: 2; }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.6) 50%, rgba(10, 10, 10, 0.1) 100%); z-index: 1; }
+        .hero-text { position: relative; z-index: 3; max-width: 500px; }
+        .hero h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 20px; font-weight: 300; letter-spacing: -1px; color: #fff; }
+        .hero p { color: #ccc; margin-bottom: 40px; font-size: 1.1rem; font-weight: 300; }
+        .btn { display: inline-block; background-color: var(--accent-color); color: white; padding: 16px 40px; text-decoration: none; border-radius: 2px; transition: all 0.3s ease; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; border: 1px solid var(--accent-color); font-size: 13px; cursor: pointer; }
+        .btn:hover { background-color: transparent; color: var(--accent-color); }
+
+        .catalog-section { padding: 120px 40px; background-color: #111; border-top: 1px solid rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.05); min-height: 50vh; }
+        .catalog-section h2 { font-size: 2rem; margin-bottom: 40px; font-weight: 300; text-transform: uppercase; letter-spacing: 3px; text-align: center; }
+        
+        .category-group { margin-bottom: 60px; }
+        .category-title { font-size: 1.5rem; font-weight: 400; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #333; color: #fff; text-align: left; max-width: 1200px; margin: 0 auto 20px; }
+        
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+        .product-card { background: #151515; border: 1px solid #333; border-radius: 8px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.5); border-color: var(--accent-color); }
+        .product-card img { width: 100%; height: 350px; object-fit: cover; transition: transform 0.5s; }
+        .product-card:hover img { transform: scale(1.05); }
+        .product-info { padding: 15px 20px; text-align: left; background: #151515; position: relative; z-index: 2;}
+        .product-info h3 { font-weight: 400; font-size: 1.1rem; margin-bottom: 5px; }
+        .product-info .price { color: var(--accent-color); font-weight: 600; font-size: 1.2rem; }
+
+        .empty-state { text-align: center; color: #666; padding: 20px 0; width: 100%; }
+
+        #productModal .modal-content { max-width: 800px; display: flex; gap: 0; text-align: left; padding: 0; overflow: hidden; background: #151515; }
+        .modal-img { width: 50%; height: 100%; min-height: 450px; object-fit: cover; }
+        .modal-details { width: 50%; padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+        .modal-details h2 { font-size: 2rem; font-weight: 400; margin-bottom: 10px; color: #fff; }
+        .modal-details .modal-price { font-size: 1.5rem; color: var(--accent-color); font-weight: 600; margin-bottom: 20px; }
+        .modal-details p { color: #aaa; font-size: 0.95rem; margin-bottom: 25px; line-height: 1.6; }
+        .modal-meta { margin-bottom: 20px; }
+        .modal-meta strong { display: block; color: #fff; margin-bottom: 10px; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+        .sizes-list, .colors-list { display: flex; gap: 10px; flex-wrap: wrap; }
+        .size-tag, .color-tag { background: #222; border: 1px solid #444; padding: 6px 16px; border-radius: 4px; font-size: 0.9rem; color: #ddd; }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 20px; flex-wrap: wrap; gap: 10px; }
+            nav { display: none; }
+            .hero { flex-direction: column; justify-content: center; text-align: center; height: auto; padding: 120px 20px 40px; gap: 20px; }
+            .hero-text { margin-bottom: 40px; max-width: 100%; }
+            .hero h1 { font-size: 2.5rem; }
+            #productModal .modal-content { flex-direction: column; gap: 0; }
+            .modal-img { width: 100%; height: 300px; min-height: auto; }
+            .modal-details { width: 100%; padding: 20px; }
+            .catalog-section { padding: 80px 20px; }
+        }
+
+        #adminPanel { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 9999; overflow-y: auto; padding: 40px 20px; }
+        .admin-content { max-width: 900px; margin: 0 auto; background: #1a1a1a; padding: 30px; border-radius: 8px; border: 1px solid #333; }
+        .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 1px solid #333; padding-bottom: 15px; }
+        .admin-header h2 { margin: 0; font-size: 1.5rem; }
+        .close-admin { background: #c0392b; color: white; border: none; padding: 8px 15px; cursor: pointer; border-radius: 4px; font-weight: bold; }
+        
+        .admin-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .admin-tab { background: #333; color: #fff; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; }
+        .admin-tab.active { background: var(--accent-color); }
+
+        .admin-pane { display: none; }
+        .admin-pane.active { display: block; }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; color: #aaa; font-size: 14px; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px; background: #0a0a0a; border: 1px solid #444; color: white; border-radius: 4px; font-family: inherit; }
+        .form-group textarea { resize: vertical; min-height: 60px; }
+        .form-row { display: flex; gap: 15px; }
+        .form-row .form-group { flex: 1; }
+        
+        .admin-btn { background: var(--accent-color); color: white; border: none; padding: 12px 25px; cursor: pointer; border-radius: 4px; font-weight: bold; width: 100%; font-size: 16px; }
+        .admin-btn:hover { background: var(--accent-hover); }
+        
+        .admin-list { margin-top: 30px; border-top: 1px solid #333; padding-top: 20px; }
+        .admin-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border-bottom: 1px solid #333; gap: 15px; }
+        .admin-item img { width: 50px; height: 50px; object-fit: cover; border-radius: 4px; flex-shrink: 0; }
+        .admin-item button { background: #c0392b; color: white; border: none; padding: 6px 12px; cursor: pointer; border-radius: 4px; font-size: 12px; white-space: nowrap; }
+        .admin-item .clicks-info { font-size: 12px; color: #888; }
+
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px); z-index: 2000; align-items: center; justify-content: center; }
+        .modal-overlay.active { display: flex; }
+        .modal-content { background: #151515; padding: 40px; border: 1px solid #333; border-radius: 4px; width: 90%; max-width: 400px; position: relative; animation: popIn 0.3s ease-out forwards; text-align: center; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 24px; color: #888; cursor: pointer; transition: color 0.3s; z-index: 10;}
+        .close-btn:hover { color: #fff; }
+        
+        .info-section { padding: 100px 40px; text-align: center; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+        .info-section h2 { font-size: 2rem; margin-bottom: 20px; font-weight: 300; text-transform: uppercase; letter-spacing: 3px; }
+        .info-section p { color: #888; font-weight: 300; }
+
+        .dynamic-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; max-width: 1200px; margin: 30px auto 0; padding: 0 20px; }
+        .dynamic-card { background: #151515; border: 1px solid #333; border-radius: 8px; overflow: hidden; text-align: left; }
+        .dynamic-card img { width: 100%; height: 200px; object-fit: cover; }
+        .dynamic-card .content { padding: 20px; }
+        .dynamic-card h3 { font-weight: 400; font-size: 1.2rem; margin-bottom: 10px; color: #fff; }
+        .dynamic-card p { color: #aaa; font-size: 0.9rem; line-height: 1.5; }
+
+        footer { text-align: center; padding: 40px; color: #666; font-size: 0.9rem; font-weight: 300; background-color: var(--bg-color); }
+
+        .page-content { opacity: 0; pointer-events: none; transition: opacity 1.2s ease; }
+        .page-content.visible { opacity: 1; pointer-events: auto; }
+        .intro-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 10000; pointer-events: none; overflow: hidden; }
+        .intro-ball { position: absolute; width: 36px; height: 36px; background: radial-gradient(circle at 35% 35%, #ffffff 0%, #f0f0f0 60%, #d8d8d8 100%); border-radius: 50%; box-shadow: 0 0 25px rgba(255, 255, 255, 0.9); transform: translate(-50%, -50%); left: 0; top: 0; opacity: 0; }
+        .intro-title { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.6); font-family: 'Montserrat', sans-serif; font-size: 8vw; font-weight: 600; color: #ffffff; text-shadow: 0 0 20px rgba(255, 255, 255, 0.9); letter-spacing: 8px; text-transform: uppercase; opacity: 0; transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1); white-space: nowrap; pointer-events: none; z-index: 10001; }
+        .intro-title.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        .intro-flash { position: absolute; top: 50%; left: 50%; width: 10px; height: 10px; background: radial-gradient(circle, #ffffff 0%, rgba(255,255,255,0.8) 40%, rgba(255,255,255,0) 70%); border-radius: 50%; transform: translate(-50%, -50%) scale(0); opacity: 0; box-shadow: 0 0 60px 30px rgba(255, 255, 255, 0.8); z-index: 10000; }
+        .intro-flash.explode { animation: flashExplode 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+        @keyframes flashExplode { 0% { opacity: 0.9; transform: translate(-50%, -50%) scale(0.2); } 50% { opacity: 0.8; transform: translate(-50%, -50%) scale(6); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(16); } }
+    </style>
+</head>
+<body>
+
+    <div class="intro-overlay" id="introOverlay">
+        <div class="intro-ball" id="introBall"></div>
+        <div class="intro-flash" id="introFlash"></div>
+        <div class="intro-title" id="introTitle">Кардиган'с</div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ТОВАРА -->
+    <div id="productModal" class="modal-overlay" onclick="closeModal(event, 'productModal')">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal(event, 'productModal', true)">&times;</span>
+            <img id="modalImg" class="modal-img" src="" alt="Фото">
+            <div class="modal-details">
+                <h2 id="modalName"></h2>
+                <div id="modalPrice" class="modal-price"></div>
+                <div class="modal-meta">
+                    <strong>Доступные размеры:</strong>
+                    <div id="modalSizes" class="sizes-list"></div>
+                </div>
+                <div class="modal-meta">
+                    <strong>Цвета:</strong>
+                    <div id="modalColors" class="colors-list"></div>
+                </div>
+                <p id="modalDesc"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛЬНОЕ ОКНО ПОИСКА -->
+    <div id="searchModal" class="modal-overlay" onclick="closeModal(event, 'searchModal')">
+        <div class="modal-content" style="text-align:left;">
+            <span class="close-btn" onclick="closeModal(event, 'searchModal', true)">&times;</span>
+            <h3 style="margin-bottom:20px;">Поиск</h3>
+            <input type="text" id="searchInput" placeholder="Что вы ищете?" style="width:100%; padding:12px; background:#0a0a0a; border:1px solid #333; color:#fff; margin-bottom:15px; font-family:var(--font-main); outline:none;" onkeyup="if(event.key === 'Enter') performSearch()">
+            <button class="btn" onclick="performSearch()" style="width:100%;">Найти</button>
+            <div id="searchResult" style="margin-top:20px; max-height:300px; overflow-y:auto;"></div>
+        </div>
+    </div>
+
+    <!-- АДМИН-ПАНЕЛЬ -->
+    <div id="adminPanel">
+        <div class="admin-content">
+            <div class="admin-header">
+                <h2>Панель управления</h2>
+                <button class="close-admin" onclick="toggleAdmin()">Закрыть (X)</button>
+            </div>
+            
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="switchTab('tab-categories', event)">Разделы</button>
+                <button class="admin-tab" onclick="switchTab('tab-products', event)">Товары</button>
+                <button class="admin-tab" onclick="switchTab('tab-promo', event)">Акции</button>
+                <button class="admin-tab" onclick="switchTab('tab-new', event)">Новинки</button>
+            </div>
+
+            <div id="tab-categories" class="admin-pane active">
+                <div class="form-group">
+                    <label>Название нового раздела *</label>
+                    <input type="text" id="catName" placeholder="Например: Брюки, Джинсы, Рубашки">
+                </div>
+                <button class="admin-btn" onclick="addCategory()">Добавить раздел</button>
+                <div class="admin-list" id="adminCatList"></div>
+            </div>
+
+            <div id="tab-products" class="admin-pane">
+                <div class="form-group">
+                    <label>Раздел (Категория) *</label>
+                    <select id="prodCategory"></select>
+                </div>
+                <div class="form-group">
+                    <label>Название товара *</label>
+                    <input type="text" id="prodName" placeholder="Например: Куртка зимняя">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Цена (руб) *</label>
+                        <input type="number" id="prodPrice" placeholder="15000">
+                    </div>
+                    <div class="form-group">
+                        <label>Размеры (через запятую)</label>
+                        <input type="text" id="prodSize" placeholder="S, M, L, XL">
+                    </div>
+                    <div class="form-group">
+                        <label>Цвета</label>
+                        <input type="text" id="prodColor" placeholder="Черный, Белый">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Описание</label>
+                    <textarea id="prodDesc" rows="3" placeholder="Материал, крой, особенности..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Фото товара</label>
+                    <input type="file" id="prodImgFile" accept="image/*">
+                </div>
+                <button class="admin-btn" onclick="addProduct()">Добавить товар</button>
+                <div class="admin-list" id="adminProductList"></div>
+            </div>
+
+            <div id="tab-promo" class="admin-pane">
+                <div class="form-group">
+                    <label>Заголовок акции *</label>
+                    <input type="text" id="promoTitle" placeholder="Скидка 20%">
+                </div>
+                <div class="form-group">
+                    <label>Текст акции</label>
+                    <textarea id="promoDesc" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Фото (необязательно)</label>
+                    <input type="file" id="promoImgFile" accept="image/*">
+                </div>
+                <button class="admin-btn" onclick="addPromo()">Добавить акцию</button>
+                <div class="admin-list" id="adminPromoList"></div>
+            </div>
+
+            <div id="tab-new" class="admin-pane">
+                <div class="form-group">
+                    <label>Заголовок новинки *</label>
+                    <input type="text" id="newTitle" placeholder="Новая коллекция">
+                </div>
+                <div class="form-group">
+                    <label>Текст новинки</label>
+                    <textarea id="newDesc" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Фото (необязательно)</label>
+                    <input type="file" id="newImgFile" accept="image/*">
+                </div>
+                <button class="admin-btn" onclick="addNew()">Добавить новинку</button>
+                <div class="admin-list" id="adminNewList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <div class="page-content" id="pageContent">
+        <header>
+            <div class="logo">Кардиган'с</div>
+            <nav>
+                <ul>
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="#new">Новинки</a></li>
+                    <li><a href="#promo">Акции</a></li>
+                    <li><a href="#about">О бренде</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="https://yandex.ru/maps/-/CHuYRJNV" target="_blank" class="map-link">Мы на карте</a>
+                <span class="search-icon" onclick="openModal('searchModal')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </span>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="hero-slide active" style="background-image: url('IMG_20261118_211941.jpg');">
+                <div class="hero-overlay"></div>
+                <div class="hero-text animate-fade delay-1">
+                    <h1>Весь образ<br>в наличии</h1>
+                    <p>Мужская одежда из натуральных материалов. Строгий крой, лофт-эстетика и комфорт на каждый день.</p>
+                    <a href="#catalog" class="btn">Смотреть коллекцию</a>
+                </div>
+            </div>
+            <div class="hero-slide" style="background-image: url('vhod.jpg');">
+                <div class="hero-overlay"></div>
+                <div class="hero-text">
+                    <h1>Добро пожаловать<br>в наш магазин</h1>
+                    <p>Приходите в наш шоурум, чтобы примерить вещи и подобрать идеальный образ.</p>
+                    <a href="#contacts" class="btn">Как добраться</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalog" class="catalog-section animate-fade delay-3">
+            <h2>Каталог</h2>
+            <div id="catalogContainer"></div>
+        </section>
+
+        <section id="new" class="info-section">
+            <h2>Новинки</h2>
+            <div class="dynamic-grid" id="newGrid"></div>
+        </section>
+
+        <section id="promo" class="info-section">
+            <h2>Акции</h2>
+            <div class="dynamic-grid" id="promoGrid"></div>
+        </section>
+
+        <section id="about" class="info-section">
+            <h2>О бренде</h2>
+            <p>Кардиган'с — это философия минимализма и качества. Мы создаем вещи, которые остаются с вами на годы.</p>
+        </section>
+
+        <!-- НОВЫЙ БЛОК КОНТАКТОВ -->
+        <section id="contacts" class="info-section">
+            <h2>Контакты</h2>
+            <div style="color: #aaa; font-weight: 300; max-width: 700px; margin: 0 auto; line-height: 1.8;">
+                <p style="margin-bottom: 15px;">
+                    <strong>📍 Адрес:</strong><br>
+                    г. Саратов, Проспект Столыпина, ТК «МАНЕЖ», 2 ЭТАЖ, КАРДИГАН’С
+                </p>
+                <p style="margin-bottom: 25px;">
+                    <strong>🕒 Время работы:</strong><br>
+                    10:00 - 21:00
+                </p>
+                <p style="margin-bottom: 25px; font-size: 1.1rem; color: #fff;">
+                    <strong>Ждем Вас за покупками</strong>
+                </p>
+                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                    <a href="https://max.ru/id645394025306_biz" target="_blank" style="color: var(--accent-color); text-decoration: none; font-weight: 600; border-bottom: 1px solid transparent; transition: 0.3s;">Мы в MAX</a>
+                    <a href="https://vk.ru/ad.style" target="_blank" style="color: var(--accent-color); text-decoration: none; font-weight: 600; border-bottom: 1px solid transparent; transition: 0.3s;">Мы в VK</a>
+                    <a href="https://yandex.ru/maps/-/CHuYRJNV" target="_blank" style="color: var(--accent-color); text-decoration: none; font-weight: 600; border-bottom: 1px solid transparent; transition: 0.3s;">Мы на Яндекс.Картах</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2024 Кардиган'с. Все права защищены.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = 'https://mhnpxaixixougegviikg.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_kYfVEh8J2YgS1tgQYeXLbA_HIQfgjqr';
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        let products = [];
+        let categories = [];
+        let promos = [];
+        let news = [];
+
+        async function uploadImage(file) {
+            const fileExt = file.name.split('.').pop();
+            const fileName = `${Date.now()}.${fileExt}`;
+            const filePath = `${fileName}`;
+            const { data, error } = await supabaseClient.storage.from('images').upload(filePath, file);
+            if (error) throw new Error('Ошибка загрузки фото: ' + error.message);
+            const { data: urlData } = supabaseClient.storage.from('images').getPublicUrl(filePath);
+            return urlData.publicUrl;
+        }
+
+        async function loadData() {
+            const { data: dbCats } = await supabaseClient.from('categories').select('*').order('created_at', { ascending: true });
+            if (dbCats) { categories = dbCats; renderCategorySelect(); }
+
+            const { data: dbProds } = await supabaseClient.from('products').select('*').order('created_at', { ascending: false });
+            if (dbProds) { products = dbProds.map(p => ({ ...p, desc: p.description })); }
+
+            const { data: dbPromos } = await supabaseClient.from('promos').select('*').order('created_at', { ascending: false });
+            if (dbPromos) { promos = dbPromos; }
+
+            const { data: dbNews } = await supabaseClient.from('news').select('*').order('created_at', { ascending: false });
+            if (dbNews) { news = dbNews; }
+
+            renderCatalog();
+            renderPromos();
+            renderNews();
+            renderAdminLists();
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.ctrlKey && e.shiftKey && e.code === 'KeyA') { e.preventDefault(); toggleAdmin(); }
+        });
+
+        function toggleAdmin() {
+            const panel = document.getElementById('adminPanel');
+            panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+            renderAdminLists();
+        }
+
+        function switchTab(tabId, event) {
+            document.querySelectorAll('.admin-pane').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.admin-tab').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        async function addCategory() {
+            const name = document.getElementById('catName').value.trim();
+            if (!name) return alert('Введите название раздела!');
+            const { error } = await supabaseClient.from('categories').insert([{ name }]);
+            if (error) return alert('Ошибка: ' + error.message);
+            document.getElementById('catName').value = '';
+            await loadData();
+        }
+
+        async function deleteCategory(id) {
+            if (!confirm('Удалить раздел? Товары останутся без категории.')) return;
+            await supabaseClient.from('categories').delete().eq('id', id);
+            await loadData();
+        }
+
+        async function addProduct() {
+            const catId = document.getElementById('prodCategory').value;
+            const name = document.getElementById('prodName').value.trim();
+            const price = document.getElementById('prodPrice').value.trim();
+            const size = document.getElementById('prodSize').value.trim();
+            const color = document.getElementById('prodColor').value.trim();
+            const desc = document.getElementById('prodDesc').value.trim();
+            const file = document.getElementById('prodImgFile').files[0];
+
+            if (!catId || !name || !price) return alert('Заполните раздел, название и цену!');
+            let img = 'https://via.placeholder.com/300x400?text=Нет+фото';
+            
+            const btn = document.querySelector('#tab-products .admin-btn');
+            btn.innerText = 'Загрузка...'; btn.disabled = true;
+            try {
+                if (file) img = await uploadImage(file);
+                await supabaseClient.from('products').insert([{ category_id: catId, name, price, size, color, description: desc, img }]);
+                clearProductForm();
+                await loadData(); 
+            } catch (err) { alert('Ошибка: ' + err.message); } 
+            finally { btn.innerText = 'Добавить товар'; btn.disabled = false; }
+        }
+
+        function clearProductForm() {
+            document.getElementById('prodName').value = ''; document.getElementById('prodPrice').value = '';
+            document.getElementById('prodSize').value = ''; document.getElementById('prodColor').value = '';
+            document.getElementById('prodDesc').value = ''; document.getElementById('prodImgFile').value = '';
+            document.getElementById('prodCategory').value = '';
+        }
+
+        async function addPromo() {
+            const title = document.getElementById('promoTitle').value.trim();
+            const desc = document.getElementById('promoDesc').value.trim();
+            const file = document.getElementById('promoImgFile').files[0];
+            if (!title) return alert('Введите заголовок!');
+            let img = '';
+            const btn = document.querySelector('#tab-promo .admin-btn');
+            btn.innerText = 'Загрузка...'; btn.disabled = true;
+            try {
+                if (file) img = await uploadImage(file);
+                await supabaseClient.from('promos').insert([{ title, description: desc, img }]);
+                document.getElementById('promoTitle').value = ''; document.getElementById('promoDesc').value = ''; document.getElementById('promoImgFile').value = '';
+                await loadData();
+            } catch (err) { alert('Ошибка: ' + err.message); } 
+            finally { btn.innerText = 'Добавить акцию'; btn.disabled = false; }
+        }
+
+        async function addNew() {
+            const title = document.getElementById('newTitle').value.trim();
+            const desc = document.getElementById('newDesc').value.trim();
+            const file = document.getElementById('newImgFile').files[0];
+            if (!title) return alert('Введите заголовок!');
+            let img = '';
+            const btn = document.querySelector('#tab-new .admin-btn');
+            btn.innerText = 'Загрузка...'; btn.disabled = true;
+            try {
+                if (file) img = await uploadImage(file);
+                await supabaseClient.from('news').insert([{ title, description: desc, img }]);
+                document.getElementById('newTitle').value = ''; document.getElementById('newDesc').value = ''; document.getElementById('newImgFile').value = '';
+                await loadData();
+            } catch (err) { alert('Ошибка: ' + err.message); } 
+            finally { btn.innerText = 'Добавить новинку'; btn.disabled = false; }
+        }
+
+        async function deleteProduct(id) { if (confirm('Удалить?')) { await supabaseClient.from('products').delete().eq('id', id); await loadData(); } }
+        async function deletePromo(id) { if (confirm('Удалить?')) { await supabaseClient.from('promos').delete().eq('id', id); await loadData(); } }
+        async function deleteNew(id) { if (confirm('Удалить?')) { await supabaseClient.from('news').delete().eq('id', id); await loadData(); } }
+
+        function renderCatalog() {
+            const container = document.getElementById('catalogContainer');
+            if (categories.length === 0) { container.innerHTML = '<p class="empty-state">Разделы пока не созданы.</p>'; return; }
+
+            let html = '';
+            categories.forEach(cat => {
+                const catProducts = products.filter(p => p.category_id == cat.id);
+                html += `<div class="category-group"><h3 class="category-title">${cat.name}</h3><div class="products-grid">`;
+                if (catProducts.length === 0) {
+                    html += `<p class="empty-state">В этом разделе пока нет товаров.</p>`;
+                } else {
+                    html += catProducts.map(p => `
+                        <div class="product-card" onclick="openProductModal(${p.id})">
+                            <img src="${p.img}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/300x400?text=Ошибка'">
+                            <div class="product-info">
+                                <h3>${p.name}</h3>
+                                <div class="price">${p.price} ₽</div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                html += `</div></div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function renderPromos() {
+            const grid = document.getElementById('promoGrid');
+            if (promos.length === 0) { grid.innerHTML = '<p class="empty-state">Акций пока нет.</p>'; return; }
+            grid.innerHTML = promos.map(p => `
+                <div class="dynamic-card">
+                    ${p.img ? `<img src="${p.img}" alt="${p.title}">` : ''}
+                    <div class="content"><h3>${p.title}</h3><p>${p.description || ''}</p></div>
+                </div>
+            `).join('');
+        }
+
+        function renderNews() {
+            const grid = document.getElementById('newGrid');
+            if (news.length === 0) { grid.innerHTML = '<p class="empty-state">Новинок пока нет.</p>'; return; }
+            grid.innerHTML = news.map(n => `
+                <div class="dynamic-card">
+                    ${n.img ? `<img src="${n.img}" alt="${n.title}">` : ''}
+                    <div class="content"><h3>${n.title}</h3><p>${n.description || ''}</p></div>
+                </div>
+            `).join('');
+        }
+
+        function openProductModal(id) {
+            const p = products.find(prod => prod.id === id);
+            if (!p) return;
+            document.getElementById('modalImg').src = p.img;
+            document.getElementById('modalName').innerText = p.name;
+            document.getElementById('modalPrice').innerText = p.price + ' ₽';
+            document.getElementById('modalDesc').innerText = p.desc || 'Описание отсутствует.';
+            const sizes = p.size ? p.size.split(',').map(s => s.trim()).filter(s => s) : ['Не указаны'];
+            const colors = p.color ? p.color.split(',').map(c => c.trim()).filter(c => c) : ['Не указаны'];
+            document.getElementById('modalSizes').innerHTML = sizes.map(s => `<span class="size-tag">${s}</span>`).join('');
+            document.getElementById('modalColors').innerHTML = colors.map(c => `<span class="color-tag">${c}</span>`).join('');
+            openModal('productModal');
+        }
+
+        function renderCategorySelect() {
+            const select = document.getElementById('prodCategory');
+            select.innerHTML = '<option value="">-- Выберите раздел --</option>' + categories.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+        }
+
+        function renderAdminLists() {
+            const cList = document.getElementById('adminCatList');
+            cList.innerHTML = categories.length ? categories.map(c => `
+                <div class="admin-item"><strong>${c.name}</strong><button onclick="deleteCategory(${c.id})">Удалить</button></div>
+            `).join('') : '<p class="empty-state">Разделов нет.</p>';
+
+            const pList = document.getElementById('adminProductList');
+            pList.innerHTML = products.length ? products.map(p => {
+                const cat = categories.find(c => c.id === p.category_id);
+                return `<div class="admin-item">
+                    <div style="display:flex; align-items:center; gap:15px; flex:1;">
+                        <img src="${p.img}" onerror="this.style.display='none'">
+                        <div><strong>${p.name}</strong> — ${p.price} ₽ <br><span class="clicks-info">Раздел: ${cat ? cat.name : '-'}</span></div>
+                    </div>
+                    <button onclick="deleteProduct(${p.id})">Удалить</button>
+                </div>`;
+            }).join('') : '<p class="empty-state">Список пуст.</p>';
+
+            const promoList = document.getElementById('adminPromoList');
+            promoList.innerHTML = promos.length ? promos.map(p => `
+                <div class="admin-item"><strong>${p.title}</strong><button onclick="deletePromo(${p.id})">Удалить</button></div>
+            `).join('') : '<p class="empty-state">Список пуст.</p>';
+
+            const newList = document.getElementById('adminNewList');
+            newList.innerHTML = news.length ? news.map(n => `
+                <div class="admin-item"><strong>${n.title}</strong><button onclick="deleteNew(${n.id})">Удалить</button></div>
+            `).join('') : '<p class="empty-state">Список пуст.</p>';
+        }
+
+        function openModal(id) { document.getElementById(id).classList.add('active'); document.body.style.overflow = 'hidden'; }
+        function closeModal(event, id, force = false) {
+            if (force || event.target.id === id) { document.getElementById(id).classList.remove('active'); document.body.style.overflow = 'auto'; }
+        }
+
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const resultContainer = document.getElementById('searchResult');
+
+            if (query === '') {
+                resultContainer.innerHTML = '<p style="color:#ff6b6b;">Введите запрос для поиска.</p>';
+                return;
+            }
+
+            const foundProducts = products.filter(p => p.name.toLowerCase().includes(query));
+
+            if (foundProducts.length === 0) {
+                resultContainer.innerHTML = '<p style="color:#888;">Ничего не найдено. Попробуйте другое название.</p>';
+                return;
+            }
+
+            resultContainer.innerHTML = foundProducts.map(p => `
+                <div style="display:flex; align-items:center; gap:15px; padding:10px; border-bottom:1px solid #333; cursor:pointer;" onclick="closeModal(event, 'searchModal', true); openProductModal(${p.id})">
+                    <img src="${p.img}" style="width:40px; height:40px; object-fit:cover; border-radius:4px;">
+                    <div>
+                        <div style="color:#fff; font-size:0.95rem;">${p.name}</div>
+                        <div style="color:var(--accent-color); font-weight:600;">${p.price} ₽</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.hero-slide');
+        setInterval(() => { slides[currentSlide].classList.remove('active'); currentSlide = (currentSlide + 1) % slides.length; slides[currentSlide].classList.add('active'); }, 4000);
+
+        (function() {
+            const overlay = document.getElementById('introOverlay'); const ball = document.getElementById('introBall');
+            const flash = document.getElementById('introFlash'); const introTitle = document.getElementById('introTitle');
+            const pageContent = document.getElementById('pageContent');
+            const winW = window.innerWidth, winH = window.innerHeight;
+            const targetX = winW / 2, targetY = winH / 2;
+            const edge = Math.floor(Math.random() * 4), offset = 60;
+            let startX, startY;
+
+            if (edge === 0) { startX = -offset; startY = winH * (0.25 + Math.random() * 0.5); }
+            else if (edge === 1) { startX = winW + offset; startY = winH * (0.25 + Math.random() * 0.5); }
+            else if (edge === 2) { startX = winW * (0.25 + Math.random() * 0.5); startY = -offset; }
+            else { startX = winW * (0.25 + Math.random() * 0.5); startY = winH + offset; }
+
+            ball.style.cssText = `left:${startX}px; top:${startY}px; opacity:0; transition:none;`;
+            requestAnimationFrame(() => requestAnimationFrame(() => { ball.style.transition = 'opacity 0.6s ease'; ball.style.opacity = '1'; }));
+            setTimeout(() => { ball.style.transition = 'all 1.6s cubic-bezier(0.33, 0, 0.25, 1)'; ball.style.left = targetX + 'px'; ball.style.top = targetY + 'px'; ball.style.transform = 'translate(-50%, -50%) scale(1.4)'; }, 300);
+            setTimeout(() => {
+                ball.style.cssText = `left:${targetX}px; top:${targetY}px; opacity:0; transform: translate(-50%, -50%) scale(2.2); transition: all 0.35s ease;`;
+                flash.classList.add('explode');
+                setTimeout(() => { introTitle.classList.add('show'); }, 400);
+                setTimeout(() => {
+                    introTitle.classList.remove('show'); introTitle.style.cssText = `opacity:0; transform: translate(-50%, -50%) scale(1.08); transition: all 0.9s ease;`;
+                    overlay.style.cssText = 'transition: opacity 1.1s ease; opacity: 0;';
+                    pageContent.classList.add('visible');
+                    loadData();
+                    setTimeout(() => { overlay.style.display = 'none'; }, 1200);
+                }, 2000);
+            }, 1900);
+            setTimeout(() => { if (!pageContent.classList.contains('visible')) { pageContent.classList.add('visible'); overlay.style.display = 'none'; loadData(); } }, 6000);
+        })();
+    </script>
+</body>
+</html>
