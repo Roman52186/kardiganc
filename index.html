@@ -446,7 +446,7 @@
 
             if (!catId) return alert('Выберите раздел (категория обязательна, т.к. товар привязан к разделу)');
             if (!name) name = 'Без названия';
-            if (!price) price = 0;
+            if (!price) price = null;
 
             let img = 'https://via.placeholder.com/300x400?text=Нет+фото';
             
@@ -522,7 +522,7 @@
                             <img src="${p.img}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/300x400?text=Ошибка'">
                             <div class="product-info">
                                 <h3>${p.name}</h3>
-                                <div class="price">${p.price} ₽</div>
+                                ${p.price ? `<div class="price">${p.price} ₽</div>` : ''}
                             </div>
                         </div>
                     `).join('');
@@ -559,7 +559,14 @@
             if (!p) return;
             document.getElementById('modalImg').src = p.img;
             document.getElementById('modalName').innerText = p.name;
-            document.getElementById('modalPrice').innerText = p.price + ' ₽';
+            const priceEl = document.getElementById('modalPrice');
+            if (p.price) {
+                priceEl.innerText = p.price + ' ₽';
+                priceEl.style.display = 'block';
+            } else {
+                priceEl.innerText = '';
+                priceEl.style.display = 'none';
+            }
             document.getElementById('modalDesc').innerText = p.desc || 'Описание отсутствует.';
             const sizes = p.size ? p.size.split(',').map(s => s.trim()).filter(s => s) : ['Не указаны'];
             const colors = p.color ? p.color.split(',').map(c => c.trim()).filter(c => c) : ['Не указаны'];
@@ -585,7 +592,7 @@
                 return `<div class="admin-item">
                     <div style="display:flex; align-items:center; gap:15px; flex:1;">
                         <img src="${p.img}" onerror="this.style.display='none'">
-                        <div><strong>${p.name}</strong> — ${p.price} ₽ <br><span class="clicks-info">Раздел: ${cat ? cat.name : '-'}</span></div>
+                        <div><strong>${p.name}</strong>${p.price ? ` — ${p.price} ₽` : ''} <br><span class="clicks-info">Раздел: ${cat ? cat.name : '-'}</span></div>
                     </div>
                     <button onclick="deleteProduct(${p.id})">Удалить</button>
                 </div>`;
@@ -628,7 +635,7 @@
                     <img src="${p.img}" style="width:40px; height:40px; object-fit:cover; border-radius:4px;">
                     <div>
                         <div style="color:#fff; font-size:0.95rem;">${p.name}</div>
-                        <div style="color:var(--accent-color); font-weight:600;">${p.price} ₽</div>
+                        ${p.price ? `<div style="color:var(--accent-color); font-weight:600;">${p.price} ₽</div>` : ''}
                     </div>
                 </div>
             `).join('');
