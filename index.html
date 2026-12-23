@@ -72,11 +72,24 @@
         .sizes-list, .colors-list { display: flex; gap: 10px; flex-wrap: wrap; }
         .size-tag, .color-tag { background: #222; border: 1px solid #444; padding: 6px 16px; border-radius: 4px; font-size: 0.9rem; color: #ddd; }
 
+        /* ИСПРАВЛЕННЫЕ МОБИЛЬНЫЕ СТИЛИ */
         @media (max-width: 768px) {
             header { padding: 15px 20px; flex-wrap: wrap; gap: 10px; }
             nav { display: none; }
-            .hero { height: 100vh; min-height: 550px; flex-direction: column; justify-content: center; text-align: center; padding: 0; }
-            .hero-slide { padding: 80px 20px 40px; justify-content: center; text-align: center; background-position: center center; }
+            .hero {
+                height: 100vh;
+                min-height: 550px;
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                padding: 0;
+            }
+            .hero-slide {
+                padding: 80px 20px 40px;
+                justify-content: center;
+                text-align: center;
+                background-position: center center;
+            }
             .hero-text { margin-bottom: 0; max-width: 100%; }
             .hero h1 { font-size: 2.3rem; }
             .hero p { font-size: 0.95rem; margin-bottom: 25px; }
@@ -153,6 +166,7 @@
         <div class="intro-title" id="introTitle">Кардиган'с</div>
     </div>
 
+    <!-- МОДАЛЬНОЕ ОКНО ТОВАРА -->
     <div id="productModal" class="modal-overlay" onclick="closeModal(event, 'productModal')">
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal(event, 'productModal', true)">&times;</span>
@@ -173,6 +187,7 @@
         </div>
     </div>
 
+    <!-- МОДАЛЬНОЕ ОКНО ПОИСКА -->
     <div id="searchModal" class="modal-overlay" onclick="closeModal(event, 'searchModal')">
         <div class="modal-content" style="text-align:left;">
             <span class="close-btn" onclick="closeModal(event, 'searchModal', true)">&times;</span>
@@ -183,6 +198,7 @@
         </div>
     </div>
 
+    <!-- АДМИН-ПАНЕЛЬ -->
     <div id="adminPanel">
         <div class="admin-content">
             <div class="admin-header">
@@ -199,7 +215,7 @@
 
             <div id="tab-categories" class="admin-pane active">
                 <div class="form-group">
-                    <label>Название нового раздела</label>
+                    <label>Название нового раздела *</label>
                     <input type="text" id="catName" placeholder="Например: Брюки, Джинсы, Рубашки">
                 </div>
                 <button class="admin-btn" onclick="addCategory()">Добавить раздел</button>
@@ -208,16 +224,16 @@
 
             <div id="tab-products" class="admin-pane">
                 <div class="form-group">
-                    <label>Раздел (Категория)</label>
+                    <label>Раздел (Категория) *</label>
                     <select id="prodCategory"></select>
                 </div>
                 <div class="form-group">
-                    <label>Название товара</label>
+                    <label>Название товара *</label>
                     <input type="text" id="prodName" placeholder="Например: Куртка зимняя">
                 </div>
                 <div class="form-row">
                     <div class="form-group">
-                        <label>Цена (руб)</label>
+                        <label>Цена (руб) *</label>
                         <input type="number" id="prodPrice" placeholder="15000">
                     </div>
                     <div class="form-group">
@@ -243,7 +259,7 @@
 
             <div id="tab-promo" class="admin-pane">
                 <div class="form-group">
-                    <label>Заголовок акции</label>
+                    <label>Заголовок акции *</label>
                     <input type="text" id="promoTitle" placeholder="Скидка 20%">
                 </div>
                 <div class="form-group">
@@ -260,7 +276,7 @@
 
             <div id="tab-new" class="admin-pane">
                 <div class="form-group">
-                    <label>Заголовок новинки</label>
+                    <label>Заголовок новинки *</label>
                     <input type="text" id="newTitle" placeholder="Новая коллекция">
                 </div>
                 <div class="form-group">
@@ -277,6 +293,7 @@
         </div>
     </div>
 
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
     <div class="page-content" id="pageContent">
         <header>
             <div class="logo">Кардиган'с</div>
@@ -336,6 +353,7 @@
             <p>Кардиган'с — это философия минимализма и качества. Мы создаем вещи, которые остаются с вами на годы.</p>
         </section>
 
+        <!-- НОВЫЙ БЛОК КОНТАКТОВ -->
         <section id="contacts" class="info-section">
             <h2>Контакты</h2>
             <div style="color: #aaa; font-weight: 300; max-width: 700px; margin: 0 auto; line-height: 1.8;">
@@ -421,8 +439,8 @@
         }
 
         async function addCategory() {
-            let name = document.getElementById('catName').value.trim();
-            if (!name) name = 'Без названия';
+            const name = document.getElementById('catName').value.trim();
+            if (!name) return alert('Введите название раздела!');
             const { error } = await supabaseClient.from('categories').insert([{ name }]);
             if (error) return alert('Ошибка: ' + error.message);
             document.getElementById('catName').value = '';
@@ -437,17 +455,14 @@
 
         async function addProduct() {
             const catId = document.getElementById('prodCategory').value;
-            let name = document.getElementById('prodName').value.trim();
-            let price = document.getElementById('prodPrice').value.trim();
+            const name = document.getElementById('prodName').value.trim();
+            const price = document.getElementById('prodPrice').value.trim();
             const size = document.getElementById('prodSize').value.trim();
             const color = document.getElementById('prodColor').value.trim();
             const desc = document.getElementById('prodDesc').value.trim();
             const file = document.getElementById('prodImgFile').files[0];
 
-            if (!catId) return alert('Выберите раздел (категория обязательна, т.к. товар привязан к разделу)');
-            if (!name) name = 'Без названия';
-            if (!price) price = null;
-
+            if (!catId || !name || !price) return alert('Заполните раздел, название и цену!');
             let img = 'https://via.placeholder.com/300x400?text=Нет+фото';
             
             const btn = document.querySelector('#tab-products .admin-btn');
@@ -469,10 +484,10 @@
         }
 
         async function addPromo() {
-            let title = document.getElementById('promoTitle').value.trim();
+            const title = document.getElementById('promoTitle').value.trim();
             const desc = document.getElementById('promoDesc').value.trim();
             const file = document.getElementById('promoImgFile').files[0];
-            if (!title) title = 'Акция';
+            if (!title) return alert('Введите заголовок!');
             let img = '';
             const btn = document.querySelector('#tab-promo .admin-btn');
             btn.innerText = 'Загрузка...'; btn.disabled = true;
@@ -486,10 +501,10 @@
         }
 
         async function addNew() {
-            let title = document.getElementById('newTitle').value.trim();
+            const title = document.getElementById('newTitle').value.trim();
             const desc = document.getElementById('newDesc').value.trim();
             const file = document.getElementById('newImgFile').files[0];
-            if (!title) title = 'Новинка';
+            if (!title) return alert('Введите заголовок!');
             let img = '';
             const btn = document.querySelector('#tab-new .admin-btn');
             btn.innerText = 'Загрузка...'; btn.disabled = true;
@@ -522,7 +537,7 @@
                             <img src="${p.img}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/300x400?text=Ошибка'">
                             <div class="product-info">
                                 <h3>${p.name}</h3>
-                                ${p.price ? `<div class="price">${p.price} ₽</div>` : ''}
+                                <div class="price">${p.price} ₽</div>
                             </div>
                         </div>
                     `).join('');
@@ -559,14 +574,7 @@
             if (!p) return;
             document.getElementById('modalImg').src = p.img;
             document.getElementById('modalName').innerText = p.name;
-            const priceEl = document.getElementById('modalPrice');
-            if (p.price) {
-                priceEl.innerText = p.price + ' ₽';
-                priceEl.style.display = 'block';
-            } else {
-                priceEl.innerText = '';
-                priceEl.style.display = 'none';
-            }
+            document.getElementById('modalPrice').innerText = p.price + ' ₽';
             document.getElementById('modalDesc').innerText = p.desc || 'Описание отсутствует.';
             const sizes = p.size ? p.size.split(',').map(s => s.trim()).filter(s => s) : ['Не указаны'];
             const colors = p.color ? p.color.split(',').map(c => c.trim()).filter(c => c) : ['Не указаны'];
@@ -592,7 +600,7 @@
                 return `<div class="admin-item">
                     <div style="display:flex; align-items:center; gap:15px; flex:1;">
                         <img src="${p.img}" onerror="this.style.display='none'">
-                        <div><strong>${p.name}</strong>${p.price ? ` — ${p.price} ₽` : ''} <br><span class="clicks-info">Раздел: ${cat ? cat.name : '-'}</span></div>
+                        <div><strong>${p.name}</strong> — ${p.price} ₽ <br><span class="clicks-info">Раздел: ${cat ? cat.name : '-'}</span></div>
                     </div>
                     <button onclick="deleteProduct(${p.id})">Удалить</button>
                 </div>`;
@@ -635,7 +643,7 @@
                     <img src="${p.img}" style="width:40px; height:40px; object-fit:cover; border-radius:4px;">
                     <div>
                         <div style="color:#fff; font-size:0.95rem;">${p.name}</div>
-                        ${p.price ? `<div style="color:var(--accent-color); font-weight:600;">${p.price} ₽</div>` : ''}
+                        <div style="color:var(--accent-color); font-weight:600;">${p.price} ₽</div>
                     </div>
                 </div>
             `).join('');
