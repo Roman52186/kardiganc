@@ -72,29 +72,14 @@
         .sizes-list, .colors-list { display: flex; gap: 10px; flex-wrap: wrap; }
         .size-tag, .color-tag { background: #222; border: 1px solid #444; padding: 6px 16px; border-radius: 4px; font-size: 0.9rem; color: #ddd; }
 
-        /* ИСПРАВЛЕННЫЕ МОБИЛЬНЫЕ СТИЛИ */
         @media (max-width: 768px) {
             header { padding: 15px 20px; flex-wrap: wrap; gap: 10px; }
             nav { display: none; }
-            .hero {
-                height: 100vh;
-                min-height: 550px;
-                flex-direction: column;
-                justify-content: center;
-                text-align: center;
-                padding: 0;
-            }
-            .hero-slide {
-                padding: 80px 20px 40px;
-                justify-content: center;
-                text-align: center;
-                background-position: center center;
-            }
-            .hero-text { margin-bottom: 0; max-width: 100%; }
-            .hero h1 { font-size: 2.3rem; }
-            .hero p { font-size: 0.95rem; margin-bottom: 25px; }
-            #productModal .modal-content { flex-direction: column; gap: 0; max-height: 90vh; overflow-y: auto; }
-            .modal-img { width: 100%; height: 280px; min-height: auto; }
+            .hero { flex-direction: column; justify-content: center; text-align: center; height: auto; padding: 120px 20px 40px; gap: 20px; }
+            .hero-text { margin-bottom: 40px; max-width: 100%; }
+            .hero h1 { font-size: 2.5rem; }
+            #productModal .modal-content { flex-direction: column; gap: 0; }
+            .modal-img { width: 100%; height: 300px; min-height: auto; }
             .modal-details { width: 100%; padding: 20px; }
             .catalog-section { padding: 80px 20px; }
         }
@@ -440,6 +425,7 @@
 
         async function addCategory() {
             const name = document.getElementById('catName').value.trim();
+            if (!name) return alert('Введите название раздела!');
             const { error } = await supabaseClient.from('categories').insert([{ name }]);
             if (error) return alert('Ошибка: ' + error.message);
             document.getElementById('catName').value = '';
@@ -461,14 +447,14 @@
             const desc = document.getElementById('prodDesc').value.trim();
             const file = document.getElementById('prodImgFile').files[0];
 
-            if (!catId || !name) return alert('Заполните раздел и название!');
+            if (!catId || !name || !price) return alert('Заполните раздел, название и цену!');
             let img = 'https://via.placeholder.com/300x400?text=Нет+фото';
             
             const btn = document.querySelector('#tab-products .admin-btn');
             btn.innerText = 'Загрузка...'; btn.disabled = true;
             try {
                 if (file) img = await uploadImage(file);
-                await supabaseClient.from('products').insert([{ category_id: catId, name, price: price || null, size, color, description: desc, img }]);
+                await supabaseClient.from('products').insert([{ category_id: catId, name, price, size, color, description: desc, img }]);
                 clearProductForm();
                 await loadData(); 
             } catch (err) { alert('Ошибка: ' + err.message); } 
@@ -536,7 +522,7 @@
                             <img src="${p.img}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/300x400?text=Ошибка'">
                             <div class="product-info">
                                 <h3>${p.name}</h3>
-                                <div class="price">${p.price ? p.price + ' ₽' : ''}</div>
+                                <div class="price">${p.price} ₽</div>
                             </div>
                         </div>
                     `).join('');
@@ -573,7 +559,7 @@
             if (!p) return;
             document.getElementById('modalImg').src = p.img;
             document.getElementById('modalName').innerText = p.name;
-            document.getElementById('modalPrice').innerText = p.price ? p.price + ' ₽' : '';
+            document.getElementById('modalPrice').innerText = p.price + ' ₽';
             document.getElementById('modalDesc').innerText = p.desc || 'Описание отсутствует.';
             const sizes = p.size ? p.size.split(',').map(s => s.trim()).filter(s => s) : ['Не указаны'];
             const colors = p.color ? p.color.split(',').map(c => c.trim()).filter(c => c) : ['Не указаны'];
@@ -599,7 +585,7 @@
                 return `<div class="admin-item">
                     <div style="display:flex; align-items:center; gap:15px; flex:1;">
                         <img src="${p.img}" onerror="this.style.display='none'">
-                        <div><strong>${p.name}</strong> ${p.price ? '— ' + p.price + ' ₽' : ''} <br><span class="clicks-info">Раздел: ${cat ? cat.name : '-'}</span></div>
+                        <div><strong>${p.name}</strong> — ${p.price} ₽ <br><span class="clicks-info">Раздел: ${cat ? cat.name : '-'}</span></div>
                     </div>
                     <button onclick="deleteProduct(${p.id})">Удалить</button>
                 </div>`;
@@ -642,7 +628,7 @@
                     <img src="${p.img}" style="width:40px; height:40px; object-fit:cover; border-radius:4px;">
                     <div>
                         <div style="color:#fff; font-size:0.95rem;">${p.name}</div>
-                        <div style="color:var(--accent-color); font-weight:600;">${p.price ? p.price + ' ₽' : ''}</div>
+                        <div style="color:var(--accent-color); font-weight:600;">${p.price} ₽</div>
                     </div>
                 </div>
             `).join('');
